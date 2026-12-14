@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SilentCut — شيل السكتات من فيديوهاتك في ثواني</title>
+<meta name="description" content="برنامج ويندوز بيشيل كل السكتات من الفيديو أوتوماتيك، بنفس جودة الأصلي، وبعدها تحطه في CapCut على طول.">
+<meta property="og:title" content="SilentCut — شيل السكتات من فيديوهاتك في ثواني">
+<meta property="og:description" content="اسحب الفيديو، دوس زرار واحد، والسكتات كلها تتشال. جرّبه مجاناً.">
+<meta property="og:image" content="poster.jpg">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0B0A16; --card:#15132a; --line:#262446; --ink:#fff; --soft:#C4B5FD; --dim:#9a98b8; --a1:#6D4AFF; --a2:#EC4899; --wa:#25D366; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--ink); font-family:Almarai, 'Segoe UI', Tahoma, sans-serif; line-height:1.7; overflow-x:hidden; }
+  body::before { content:''; position:fixed; inset:0; z-index:-1; background:radial-gradient(900px 600px at 15% 10%, rgba(109,74,255,.28), transparent 60%), radial-gradient(800px 600px at 90% 90%, rgba(236,72,153,.18), transparent 60%); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:22px; direction:ltr; }
+  .brand img { width:40px; height:40px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 26px; border-radius:999px; font-weight:800; font-size:18px; color:#fff; text-decoration:none; border:0; cursor:pointer; transition:transform .15s; }
+  .btn:hover { transform:translateY(-2px); }
+  .grad { background:linear-gradient(90deg, var(--a1), var(--a2)); box-shadow:0 10px 30px -10px rgba(236,72,153,.6); }
+  .wa { background:var(--wa); color:#06280f; }
+  .ghost { background:rgba(255,255,255,.06); border:1px solid var(--line); }
+  .sm { padding:10px 18px; font-size:15px; }
+  header.hero { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; padding:40px 0 70px; }
+  h1 { font-size:clamp(34px, 5.4vw, 58px); line-height:1.25; font-weight:800; }
+  h1 span { background:linear-gradient(90deg, var(--a2), var(--a1)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { color:var(--soft); font-size:20px; margin:18px 0 28px; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; }
+  .note { color:var(--dim); font-size:14px; margin-top:14px; }
+  .phone { justify-self:center; width:min(330px, 80vw); aspect-ratio:9/16; border-radius:34px; overflow:hidden; border:6px solid #1d1b33; box-shadow:0 40px 80px -30px rgba(109,74,255,.6); background:#000; }
+  .phone video { width:100%; height:100%; object-fit:cover; display:block; }
+  section { padding:60px 0; }
+  h2 { font-size:clamp(26px, 3.6vw, 38px); font-weight:800; text-align:center; margin-bottom:10px; }
+  .sub { text-align:center; color:var(--dim); margin-bottom:36px; }
+  .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; }
+  .num { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-weight:800; background:linear-gradient(135deg, var(--a1), var(--a2)); margin-bottom:12px; }
+  .card h3 { font-size:20px; margin-bottom:6px; }
+  .card p { color:var(--dim); }
+  .feats { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .feat { display:flex; gap:12px; align-items:flex-start; }
+  .dot { flex:none; width:10px; height:10px; margin-top:10px; border-radius:50%; background:linear-gradient(135deg, var(--a1), var(--a2)); }
+  .shot { margin-top:40px; border-radius:18px; overflow:hidden; border:1px solid var(--line); box-shadow:0 30px 70px -30px rgba(0,0,0,.8); }
+  .shot img { width:100%; display:block; }
+  .plans { display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:820px; margin:0 auto; }
+  .plan h3 { font-size:24px; }
+  .plan ul { list-style:none; padding:0; margin:16px 0 24px; }
+  .plan li { padding:6px 0; color:var(--soft); }
+  .plan li::before { content:'✓  '; color:var(--a2); font-weight:800; }
+  .plan.pro { border-color:transparent; background:linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(135deg, var(--a1), var(--a2)) border-box; border:2px solid transparent; }
+  .tag { display:inline-block; font-size:13px; padding:3px 12px; border-radius:999px; background:linear-gradient(90deg, var(--a1), var(--a2)); margin-bottom:8px; }
+  .how { max-width:820px; margin:0 auto; }
+  .how ol { padding-right:22px; color:var(--soft); }
+  .how li { padding:6px 0; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 20px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:700; }
+  details p { color:var(--dim); margin-top:8px; }
+  footer { text-align:center; color:var(--dim); padding:40px 0 60px; font-size:14px; }
+  footer .en { direction:ltr; display:block; margin-top:4px; }
+  .float { position:fixed; left:18px; bottom:18px; z-index:5; box-shadow:0 10px 30px -8px rgba(37,211,102,.6); }
+  @media (max-width:820px) {
+    header.hero { grid-template-columns:1fr; text-align:center; padding-top:10px; }
+    .cta { justify-content:center; }
+    .steps, .feats, .plans { grid-template-columns:1fr; }
+    nav .ghost { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand"><img src="icon.png" alt="">SilentCut</div>
+    <a class="btn ghost sm" href="#plans">الأسعار والتحميل</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>شيل <span>السكتات</span> من فيديوهاتك<br>في ثواني</h1>
+      <p class="lead">اسحب الفيديو، دوس زرار واحد، وSilentCut يشيل كل سكتة لوحده — بنفس جودة الفيديو الأصلي، وبعدها تحطه في CapCut أو أي برنامج مونتاج على طول.</p>
+      <div class="cta">
+        <a class="btn grad" id="dl1" href="#plans">⬇ حمّل مجاناً</a>
+        <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/201001325268?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20SilentCut%20Pro">اشتري Pro على واتساب</a>
+      </div>
+      <p class="note">ويندوز 10 و 11 · بيشتغل من غير نت · عربي وإنجليزي</p>
+    </div>
+    <div class="phone"><video src="reel.mp4" poster="poster.jpg" autoplay muted loop playsinline controls></video></div>
+  </header>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>3 خطوات بس</h2>
+    <p class="sub">من غير ما تقص سكتة سكتة بإيدك</p>
+    <div class="steps">
+      <div class="card"><div class="num">1</div><h3>اسحب الفيديوهات</h3><p>فيديو واحد أو كذا فيديو مرة واحدة — MP4، MOV (فيديوهات الآيفون)، MKV وغيرهم.</p></div>
+      <div class="card"><div class="num">2</div><h3>دوس «شيل السكتات»</h3><p>البرنامج بيسمع الصوت ويلاقي كل سكتة ويشيلها لوحده.</p></div>
+      <div class="card"><div class="num">3</div><h3>حطه في المونتاج</h3><p>الفيديو بيتحفظ جنب الأصلي، جاهز لـ CapCut أو بريمير أو أي برنامج.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>كل اللي محتاجه</h2>
+    <p class="sub">معمول لصنّاع المحتوى والمونتير</p>
+    <div class="feats">
+      <div class="feat"><i class="dot"></i><div><b>نفس جودة الأصلي</b><p class="note">أو اختار عالية جداً، عالية، متوسطة، أو حجم صغير.</p></div></div>
+      <div class="feat"><i class="dot"></i><div><b>لحد 4K</b><p class="note">الأصلية، 4K، 1440p، 1080p، 720p.</p></div></div>
+      <div class="feat"><i class="dot"></i><div><b>تحكم كامل</b><p class="note">أقصر سكتة تتشال، المسافة قبل وبعد الكلام، والحساسية للأماكن اللي فيها دوشة.</p></div></div>
+      <div class="feat"><i class="dot"></i><div><b>سريع بكارت الشاشة</b><p class="note">بيستخدم كارت الشاشة لو موجود عشان يخلص أسرع.</p></div></div>
+      <div class="feat"><i class="dot"></i><div><b>ولا ملف بايظ</b><p class="note">بيفحص كل فيديو قبل ما يحفظه، وبيشتغل على أي مشغّل وأي موبايل.</p></div></div>
+      <div class="feat"><i class="dot"></i><div><b>خصوصيتك محفوظة</b><p class="note">كل الشغل على جهازك — من غير نت ومن غير رفع فيديوهاتك لأي مكان.</p></div></div>
+    </div>
+    <div class="shot"><img src="app.jpg" alt="شكل برنامج SilentCut"></div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <h2>ابدأ ببلاش</h2>
+    <p class="sub">جرّب البرنامج، ولما يعجبك رقّي لـ Pro</p>
+    <div class="plans">
+      <div class="card plan">
+        <h3>مجاني</h3>
+        <ul><li>فيديو واحد كل يوم</li><li>لحد 1080p</li><li>جودة عالية</li><li>كل أدوات التحكم</li></ul>
+        <a class="btn grad" id="dl2" href="#">⬇ حمّل مجاناً</a>
+      </div>
+      <div class="card plan pro">
+        <span class="tag">الأفضل</span>
+        <h3>Pro</h3>
+        <ul><li>فيديوهات بلا عدد</li><li>لحد 4K</li><li>«نفس جودة الأصلي» و«عالية جداً»</li><li>رخصة مدى الحياة على جهازك</li></ul>
+        <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/201001325268?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20SilentCut%20Pro">اشتري على واتساب</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap how">
+    <h2>إزاي تشتري Pro؟</h2>
+    <ol>
+      <li>ابعتلنا على واتساب <b dir="ltr">01001325268</b>.</li>
+      <li>ادفع بإنستاباي أو فودافون كاش.</li>
+      <li>هيوصلك مفتاح التفعيل على الواتساب.</li>
+      <li>افتح البرنامج ← «تفعيل Pro» ← الصق المفتاح ← فعّل. خلاص!</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap how">
+    <h2>أسئلة بتتسأل كتير</h2>
+    <details><summary>ويندوز طلّعلي «Windows protected your PC»، أعمل إيه؟</summary><p>ده تنبيه عادي لأي برنامج جديد. دوس «More info» وبعدين «Run anyway» وكمّل التسطيب.</p></details>
+    <details><summary>هيأثر على جودة الفيديو؟</summary><p>لأ — اختار «نفس جودة الأصلي» والفيديو هيطلع بنفس جودة ومعدل البيانات بتاع الأصلي.</p></details>
+    <details><summary>بيشتغل على فيديوهات الآيفون؟</summary><p>أيوه، وبيحوّل فيديوهات HDR بتاعة الآيفون لصيغة بتشتغل على أي جهاز ومشغّل.</p></details>
+    <details><summary>محتاج نت؟</summary><p>لأ، البرنامج كله بيشتغل على جهازك.</p></details>
+    <details><summary>المفتاح بيشتغل على كام جهاز؟</summary><p>الرخصة شخصية ليك. لو محتاج أكتر من جهاز كلّمنا على واتساب.</p></details>
+  </div>
+</section>
+
+<footer class="wrap">
+  © 2026 SilentCut
+  <span class="en">Designed &amp; Developed by Mohamed Abdullah</span>
+</footer>
+
+<a class="btn wa float sm" target="_blank" rel="noopener" href="https://wa.me/201001325268?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20SilentCut%20Pro">واتساب</a>
+<script>
+  // download link: filled when the installer is published (GitHub Releases)
+  const DL = 'https://github.com/Xprt22/silentcut/releases/latest/download/SilentCut-Setup.exe';
+  for (const id of ['dl1', 'dl2']) { const a = document.getElementById(id); if (DL) a.href = DL; else if (id === 'dl2') a.href = 'https://wa.me/201001325268?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9'; }
+</script>
+</body>
+</html>
